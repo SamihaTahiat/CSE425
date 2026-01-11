@@ -1,0 +1,83 @@
+# Configuration file for VAE Music Clustering Project
+
+# Data paths
+data:
+  audio_root: "data/audio"
+  metadata_path: "data/lyrics/updated_metadata.csv"
+  
+# Audio processing parameters
+audio:
+  sample_rate: 22050
+  duration: 30  # seconds
+  n_mfcc: 40
+  n_mels: 128
+  n_fft: 2048
+  hop_length: 512
+
+# Easy Task Configuration
+easy_task:
+  latent_dim: 32
+  hidden_dims: [256, 128]
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 50
+  n_clusters: 15
+
+# Medium Task Configuration
+medium_task:
+  latent_dim: 64
+  learning_rate: 0.0005
+  batch_size: 16
+  epochs: 60
+  n_clusters: 15
+  audio_duration: 10  # shorter for spectrograms
+
+# Hard Task Configuration
+hard_task:
+  latent_dim: 32
+  hidden_dims: [256, 128]
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 60
+  n_clusters: 15
+  beta_values: [1.0, 2.0, 4.0]
+
+# Results directories
+results:
+  base_dir: "results"
+  easy_task_dir: "results/easy_task"
+  medium_task_dir: "results/medium_task"
+  hard_task_dir: "results/hard_task"
+
+# Device configuration
+device:
+  use_cuda: true  # Set to false to force CPU usage
+  
+# Random seeds for reproducibility
+random_seed: 42
+
+# Visualization parameters
+visualization:
+  dpi: 300
+  figsize_single: [10, 8]
+  figsize_double: [16, 6]
+  tsne_perplexity: 30
+  umap_n_neighbors: 15
+  umap_min_dist: 0.1
+
+# Clustering parameters
+clustering:
+  kmeans_n_init: 10
+  agglomerative_linkages: ["ward", "average"]
+  dbscan_eps: 2.0
+  dbscan_min_samples: 5
+
+# Evaluation
+evaluation:
+  metrics:
+    - "silhouette_score"
+    - "calinski_harabasz_score"
+    - "davies_bouldin_score"
+    - "adjusted_rand_score"
+    - "normalized_mutual_info"
+    - "cluster_purity"

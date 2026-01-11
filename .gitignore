@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+*.eggs
+.env
+.venv
+venv/
+
+# Virtual environment
+venv/
+venv/*
+
+# Jupyter
+.ipynb_checkpoints
+
+# Data and results (do not push large datasets or results)
+data/audio/
+results/
+
+# Model weights and large binaries
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
+
+# Logs
+*.log
+
+# Ignore caches
+.cache/
+
+# Ignore large audio archives
+*.zip
+*.tar
+*.tar.gz
+
+# Allow README, src, notebooks and small files to be pushed
